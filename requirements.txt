@@ -1,0 +1,6 @@
+# Vendor takgateway library (copy from tak-plugin-gateway/src/takgateway/)
+takgateway/
+
+# Dependencies
+skyfield>=1.46
+requests>=2.31.0

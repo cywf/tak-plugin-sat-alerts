@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  sat-alerts:
+    build: .
+    container_name: tak-sat-alerts
+    restart: unless-stopped
+    
+    env_file:
+      - .env
+    
+    volumes:
+      # TLS certificates (place your certs here)
+      - ./certs:/certs:ro
+      
+      # Persistent data (TLE cache)
+      - ./data:/app/data
+      
+      # Logs (optional)
+      - ./logs:/app/logs
+    
+    networks:
+      - tak-network
+    
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  tak-network:
+    driver: bridge
